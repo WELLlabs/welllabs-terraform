@@ -97,7 +97,7 @@ cat > /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json << 'CW_C
           },
           {
             "file_path": "/opt/welllabs/logs/backend-error.log",
-            "log_group_name": "/${project_name}-${environment}/backend-error",
+            "log_group_name": "/${project_name}-${environment}/backend",
             "log_stream_name": "backend-error"
           },
           {
