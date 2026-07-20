@@ -17,7 +17,7 @@ resource "aws_secretsmanager_secret" "app_config" {
 
   # Immediate deletion (no recovery window) so re-apply after destroy works cleanly.
   # Set to recovery_window_in_days = 7 for production.
-  recovery_window_in_days = 0
+  recovery_window_in_days = 7
 
   tags = {
     Name        = "${var.project_name}-${var.environment}-app-config"
