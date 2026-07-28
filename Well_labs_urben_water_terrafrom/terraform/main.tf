@@ -92,8 +92,22 @@ module "ec2" {
 
   depends_on = [module.security_group, module.iam]
 }
+# ============================================================
+# 6. CLOUDFRONT — CDN in front of S3 bucket
+# ============================================================
+module "cloudfront" {
+  source = "./modules/cloudfront"
 
-# 6. Store SSH key .pem in S3 state bucket
+  project_name                   = var.project_name
+  environment                    = var.environment
+  s3_bucket_id                   = module.s3.well_labs_bucket_name
+  s3_bucket_arn                  = module.s3.bucket_arn
+  s3_bucket_regional_domain_name = module.s3.well_labs_bucket_regional_domain_name
+
+  depends_on = [module.s3]
+}
+
+# 7. Store SSH key .pem in S3 state bucket
 resource "aws_s3_object" "ssh_private_key" {
   bucket  = "${var.project_name}-terraform-state"
   key     = "Infra/${var.key_pair_name}.pem"
