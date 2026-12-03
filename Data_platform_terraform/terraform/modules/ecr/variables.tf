@@ -1,0 +1,13 @@
+# ============================================
+# ECR Module - Variables
+# ============================================
+
+variable "project_name" {
+  description = "Project name used for naming"
+  type        = string
+}
+
+variable "environment" {
+  description = "Deployment environment"
+  type        = string
+}

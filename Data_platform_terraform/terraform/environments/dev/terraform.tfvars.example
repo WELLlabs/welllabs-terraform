@@ -1,0 +1,49 @@
+# ============================================
+#  Variable Values - DEV ENVIRONMENT - copy to terraform.tfvars
+# ============================================
+
+aws_region   = "ap-south-1"
+project_name = "well-labs-data-platform"
+environment  = "dev"
+
+# EC2
+instance_type    = "t3.small" # 2 GB RAM: tight for 5 containers + image builds; t3.medium recommended
+root_volume_size = 30
+key_pair_name    = "well-labs-data-platform-dev"
+my_ip            = "<YOUR_IP>/32" # your public IP for SSH; never 0.0.0.0/0
+ami_id           = ""
+
+# CloudFront -> EC2. Unset = Elastic IP's AWS DNS name (/api works only after the domain + TLS cert).
+# When your domain is ready (A record -> ec2_public_ip), set it and run ./deploy.sh again:
+# backend_origin_domain = "origin-dev.data.welllabs.org"
+
+# App data bucket. Unset = Terraform creates <project>-<env>-data.
+# To use an existing bucket instead, set its name (S3_BUCKET in the host .env):
+# data_bucket_name = "<EXISTING_BUCKET_NAME>"
+
+# RDS: add after the database exists (default VPC), then run ./deploy.sh dev again
+# rds_security_group_id = "<RDS_SECURITY_GROUP_ID>"
+
+# GitHub
+github_owner  = "WELLlabs"
+frontend_github_repo = "welllabs-datapf-frontend"
+backend_github_repo  = "welllabs-datapf-backend"
+github_branch = "dev"
+
+# CodePipeline
+codestar_connection_arn = "arn:aws:codeconnections:<REGION>:<ACCOUNT_ID>:connection/<ID>"
+manual_approval         = false
+
+# Batch: non-secret settings (DOMAIN, S3_BUCKET, S3_REGION are set by Terraform).
+# Secrets (POSTGRES_URL, SECRET, EMAIL_GATEWAY_KEY) go in the batch-env secret.
+batch_environment = {
+  REDIS_URL              = "redis://redis/0" # required by the app settings; Batch never connects
+  EMAIL_BROKER_URL       = "redis://redis/1"
+  EMAIL_RESULT_BACKEND   = "redis://redis/2"
+  UPLOAD_JOBS_BACKEND    = "redis://redis/3"
+  EMAIL_SENDER           = "<NOREPLY_EMAIL>"
+  LONG_TOKEN_AGE_SECONDS = "3600"
+  RASTER_CRS_CANDIDATES  = "EPSG:7755,EPSG:3857,EPSG:32642,EPSG:32643,EPSG:32644,EPSG:32645,EPSG:32646,EPSG:32647"
+  RASTER_EXPECTED_REGION = "60,-5,105,40"
+  LOG_LEVEL              = "INFO"
+}
